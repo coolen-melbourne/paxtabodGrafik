@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <title>BestTex Admin</title>
+    <style>
+        /* Maxsus effektlar */
+        .nav-btn-desktop {
+            @apply px-4 py-2 rounded-xl text-sm font-medium transition-all duration-200 border-2 border-blue-100 text-slate-700 hover:border-red-500 hover:bg-slate-50 active:scale-95;
+        }
+        .active-desktop {
+            @apply bg-blue-600 border-blue-600 text-white shadow-lg shadow-blue-200 hover:bg-blue-700 hover:border-blue-700 !important;
+        }
+        /* Sidebar animatsiyasi */
+        #mobileSidebar.hidden-sidebar {
+            visibility: hidden;
+            opacity: 0;
+        }
+        #mobileSidebar.show-sidebar {
+            visibility: visible;
+            opacity: 1;
+        }
+        #sidebarContent {
+            transition: transform 0.3s ease-in-out;
+        }
+        .hidden-content { transform: translateX(100%); }
+        .show-content { transform: translateX(0); }
+    </style>
+</head>
+<body class="bg-gray-50 font-sans">
+
+<!-- 1. Intro Loader -->
+<div id="introLoader" class="fixed inset-0 z-[200] bg-white flex items-center justify-center transition-opacity duration-500 ease-out">
+    <div class="text-center">
+        <div class="relative w-20 h-20 mx-auto mb-4">
+            <div class="absolute inset-0 rounded-full border-4 border-gray-100"></div>
+            <div class="absolute inset-0 rounded-full border-4 border-blue-500 border-t-transparent animate-spin"></div>
+        </div>
+        <p class="text-gray-800 font-bold tracking-widest">THE BEST TEX</p>
+    </div>
+</div>
+
+<!-- 2. Navbar -->
+<nav class="fixed top-0 left-0 right-0 z-50 bg-white/90 backdrop-blur-md border-b border-gray-200 px-4 py-3">
+    <div class="max-w-[1440px] mx-auto flex items-center justify-between">
+        
+        <!-- Logo -->
+        <a href="/" class="flex items-center gap-2 group">
+            <div class="bg-red-700 p-1.5 rounded-lg">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="white"><path d="M12 2L2 12h3v8h6v-6h2v6h6v-8h3L12 2z"/></svg>
+            </div>
+            <span class="font-bold text-slate-800 tracking-tight hidden sm:inline">THE BEST TEX</span>
+        </a>
+
+        <!-- Desktop Menu (Katta ekranlar uchun) -->
+        <div class="hidden lg:flex items-center gap-2">
+            <a href="/" class="nav-btn-desktop active-desktop">Tikuv soni</a>
+            <a href="/grafik" class="nav-btn-desktop">Statistika</a>
+            <a href="/kesimXona" class="nav-btn-desktop">Kirim</a>
+            <a href="/chiqim" class="nav-btn-desktop">Chiqim</a>
+            <a href="/kadrlar" class="nav-btn-desktop">Kadrlar</a>
+            <a href="/davomat" class="nav-btn-desktop">Davomat</a>
+            <a href="/mashinkalar" class="nav-btn-desktop"> Mashinalar</a>
+            <a href="/aksessuar" class="nav-btn-desktop">Aksessuar</a>
+        </div>
+
+        <!-- O'ng tomon: Test ovoz va Hamburger -->
+        <div class="flex items-center gap-2">
+            <button id="testAnnounceBtn" class="hidden md:block bg-slate-800 hover:bg-blue-600 text-white text-xs font-semibold px-5 py-2.5 rounded-full transition-all active:scale-90">
+                🔊 Test ovoz
+            </button>
+
+            <!-- Hamburger Button (Planshet va Mobile uchun) -->
+            <button onclick="toggleMenu(true)" class="lg:hidden p-2.5 rounded-xl bg-gray-100 text-slate-700 hover:bg-gray-200 active:scale-90 transition-all">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7" />
+                </svg>
+            </button>
+        </div>
+    </div>
+</nav>
+
+<!-- 3. Mobile/Tablet Sidebar (O'ngdan chiqadigan menyu) -->
+<div id="mobileSidebar" class="fixed inset-0 z-[100] bg-slate-900/60 backdrop-blur-sm hidden-sidebar transition-all duration-300">
+    <!-- Bo'sh joyga bossa yopilishi uchun overlay -->
+    <div class="absolute inset-0" onclick="toggleMenu(false)"></div>
+    
+    <div id="sidebarContent" class="absolute right-0 top-0 bottom-0 w-[300px] bg-white shadow-2xl p-6 hidden-content flex flex-col">
+        <div class="flex justify-between items-center mb-8">
+            <h2 class="font-bold text-xl text-slate-800 tracking-tight">Menyu</h2>
+            <button onclick="toggleMenu(false)" class="p-2 rounded-full bg-red-50 text-red-600 hover:bg-red-100 transition-colors">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                </svg>
+            </button>
+        </div>
+
+        <!-- Menyu Linklari -->
+        <div class="flex flex-col gap-2 overflow-y-auto flex-grow">
+            <a href="/" class="flex items-center gap-4 p-4 rounded-2xl bg-blue-50 text-blue-700 font-semibold">🏠 Asosiy</a>
+            <a href="/grafik" class="flex items-center gap-4 p-4 rounded-2xl hover:bg-gray-50 text-slate-700 transition-all">📊 Statistika</a>
+            <a href="/kesimXona" class="flex items-center gap-4 p-4 rounded-2xl hover:bg-gray-50 text-slate-700 transition-all">📥 Kroy kirim</a>
+            <a href="/chiqim" class="flex items-center gap-4 p-4 rounded-2xl hover:bg-gray-50 text-slate-700 transition-all">📤 Kroy chiqim</a>
+            <a href="/kadrlar" class="flex items-center gap-4 p-4 rounded-2xl hover:bg-gray-50 text-slate-700 transition-all">👥 Kadrlar</a>
+            <a href="/davomat" class="flex items-center gap-4 p-4 rounded-2xl hover:bg-gray-50 text-slate-700 transition-all">📅 Davomat</a>
+            <a href="/mashinkalar" class="flex items-center gap-4 p-4 rounded-2xl hover:bg-gray-50 text-slate-700 transition-all">⚙️ Mashinalar</a>
+            <a href="/aksessuar" class="flex items-center gap-4 p-4 rounded-2xl hover:bg-gray-50 text-slate-700 transition-all">🧵 Aksessuar</a>
+            <a href="/mikrafon" class="flex items-center gap-4 p-4 rounded-2xl hover:bg-gray-50 text-slate-700 transition-all">🎤 Mikrafon</a>
+        </div>
+
+        <!-- Pastki qism -->
+        <div class="pt-6 border-t border-gray-100">
+            <button class="w-full py-4 bg-slate-900 text-white rounded-2xl font-bold active:scale-95 transition-transform">
+                🔊 Test Ovoz
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- Asosiy Kontent uchun joy -->
+<main class="pt-24 px-4 max-w-[1440px] mx-auto">
+    <div class="bg-white p-8 rounded-3xl border border-gray-200 shadow-sm">
+        <h1 class="text-2xl font-bold text-slate-800">Xush kelibsiz!</h1>
+        <p class="text-gray-500 mt-2">Boshqaruv paneliga xush kelibsiz!</p>
+    </div>
+</main>
+
+<script>
+    // Loader yashirish
+    window.addEventListener('load', () => {
+        setTimeout(() => {
+            document.getElementById('introLoader').style.opacity = '0';
+            setTimeout(() => document.getElementById('introLoader').remove(), 500);
+        }, 800);
+    });
+
+    // Sidebar menyuni boshqarish
+    function toggleMenu(open) {
+        const sidebar = document.getElementById('mobileSidebar');
+        const content = document.getElementById('sidebarContent');
+        
+        if (open) {
+            sidebar.classList.replace('hidden-sidebar', 'show-sidebar');
+            content.classList.replace('hidden-content', 'show-content');
+            document.body.style.overflow = 'hidden'; // Scrollni to'xtatish
+        } else {
+            content.classList.replace('show-content', 'hidden-content');
+            setTimeout(() => {
+                sidebar.classList.replace('show-sidebar', 'hidden-sidebar');
+                document.body.style.overflow = '';
+            }, 300);
+        }
+    }
+</script>
+
+</body>
+</html>
